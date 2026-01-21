@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arushi Ojha | Software Developer</title>
+    
+    <style>
+        /* --- WINTER AURORA THEME --- */
+        :root {
+            --night-sky: #09101a;
+            --aurora-green: #00ff9d;
+            --aurora-purple: #8a2be2;
+            --snow-white: #f0f8ff;
+            --ice-blue: #a5f2f3;
+            --glass-frost: rgba(255, 255, 255, 0.1);
+            --border-frost: rgba(255, 255, 255, 0.3);
+        }
+
+        body {
+            background-color: var(--night-sky);
+            background-image: 
+                linear-gradient(135deg, #09101a 0%, #1a0b2e 50%, #002a2a 100%);
+            color: var(--snow-white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 1. CSS Snowfall Animation */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background-image: 
+                radial-gradient(4px 4px at 100px 50px, #fff, transparent),
+                radial-gradient(6px 6px at 200px 150px, #fff, transparent),
+                radial-gradient(3px 3px at 300px 250px, #fff, transparent),
+                radial-gradient(4px 4px at 400px 350px, #fff, transparent),
+                radial-gradient(6px 6px at 500px 100px, #fff, transparent),
+                radial-gradient(3px 3px at 600px 400px, #fff, transparent),
+                radial-gradient(4px 4px at 700px 300px, #fff, transparent),
+                radial-gradient(6px 6px at 800px 100px, #fff, transparent);
+            background-size: 550px 550px;
+            animation: snow 10s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes snow {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 550px; }
+        }
+
+        /* 2. Aurora Glow Header */
+        header {
+            background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid var(--border-frost);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        /* Aurora effect behind text */
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--aurora-purple), transparent 60%),
+                        radial-gradient(circle, var(--aurora-green), transparent 60%);
+            opacity: 0.2;
+            z-index: -1;
+            animation: aurora 15s ease infinite alternate;
+        }
+
+        @keyframes aurora {
+            0% { transform: rotate(0deg) translate(0,0); }
+            100% { transform: rotate(10deg) translate(-20px, 20px); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 0 0 10px var(--ice-blue);
+            letter-spacing: 2px;
+        }
+
+        h1 span { color: var(--ice-blue); }
+
+        nav { margin-top: 20px; }
+        nav a {
+            color: var(--snow-white);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--ice-blue);
+            color: var(--night-sky);
+            box-shadow: 0 0 15px var(--ice-blue);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 3. "Frosted Glass" Sections */
+        section {
+            background: var(--glass-frost);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-frost);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        h2 {
+            color: var(--ice-blue);
+            border-bottom: 2px solid var(--border-frost);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Skill Tags */
+        .skill-tag {
+            display: inline-block;
+            background: rgba(165, 242, 243, 0.15);
+            border: 1px solid var(--ice-blue);
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Project Cards */
+        .project {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--aurora-green);
+        }
+
+        /* Form Styling */
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 20px 0;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-frost);
+            color: white;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--ice-blue);
+            box-shadow: 0 0 10px rgba(165, 242, 243, 0.3);
+        }
+
+        button {
+            background: linear-gradient(45deg, var(--ice-blue), #00bfff);
+            color: var(--night-sky);
+            padding: 12px 35px;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--ice-blue);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Image Styling */
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid var(--ice-blue);
+            box-shadow: 0 0 20px rgba(165, 242, 243, 0.4);
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="snow-container"></div>
+
+    <header>
+        <h1>Arushi <span>Ojha</span></h1>
+        <p>Software Developer | Distributed Systems | Full Stack</p>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" style="text-align: center;">
+            <h2>About Me</h2>
+            <br>
+            
+            
+            <p style="text-align: left;">
+                I am a second-year B.Sc. student majoring in <strong>Physics, Mathematics, and Computer Science</strong> at Jain University. 
+                I specialize in designing and building scalable, distributed systems from ambiguity to production. 
+            </p>
+            <p style="text-align: left;">
+                My passion lies in <strong>Full Stack Development</strong> and <strong>Cloud Infrastructure</strong>. 
+                I have a proven ability to enhance system reliability and reduce bug reports through comprehensive testing.
+            </p>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Arsenal</h2>
+            <p><strong>Languages:</strong></p>
+            <div>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">JavaScript</span>
+            </div>
+            
+            <p><strong>Frameworks & Tools:</strong></p>
+            <div>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">FastAPI</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Kubernetes</span>
+                <span class="skill-tag">AWS</span>
+                <span class="skill-tag">Google Cloud</span>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Featured Projects</h2>
+            
+            <div class="project">
+                <h3>Sibyl: Recipe Discovery Platform</h3>
+                <p>A full-stack, cloud-native application architected with a microservices backend.</p>
+                <p><em>Tech: Python (FastAPI), Docker, MongoDB, Google Cloud Run</em></p>
+                
+
+            <div class="project">
+                <h3>SAR-A: Geospatial Intelligence</h3>
+                <p>A platform to visualize and interpret Synthetic Aperture Radar (SAR) satellite imagery.</p>
+                <p><em>Tech: React, Node.js, Satellite Data Processing</em></p>
+            </div>
+
+            <div class="project">
+                <h3>Sanket: Economic Grid</h3>
+                <p>Time-Travel Economic Intelligence Grid for India that predicts hyper-local inflation based on government data.</p>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Connect With Me</h2>
+            <p>Based in Bengaluru, India. Open to opportunities.</p>
+            
+            <form action="#" method="POST">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Who is calling?" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="email@example.com" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" placeholder="Your message..." required></textarea>
+
+                <button type="submit">Send Owl Post</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Arushi Ojha. Built with Winter Code.</p>
+    </footer>
+
+</body>
+</html>
